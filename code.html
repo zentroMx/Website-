@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlazeNode - Power Your Game Servers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            padding: 10px 0;
+            border-bottom: 1px solid #00d4ff;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 30px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+        /* Hero */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            position: relative;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="grad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%2300d4ff;stop-opacity:0.3"/><stop offset="100%" style="stop-color:%23000000;stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(%23grad)"/></svg>') no-repeat center center;
+            background-size: cover;
+            opacity: 0.5;
+        }
+        #hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px #00d4ff, 0 0 40px #9c27b0;
+            z-index: 1;
+            position: relative;
+        }
+        /* Plans */
+        #plans {
+            padding: 100px 0;
+            background: #000;
+        }
+        #plans h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .plan-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00d4ff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.6), 0 0 60px rgba(156, 39, 176, 0.4);
+        }
+        .plan-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        .plan-card ul li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        .btn {
+            background: linear-gradient(45deg, #00d4ff, #9c27b0);
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            transition: box-shadow 0.3s;
+        }
+        .btn:hover {
+            box-shadow: 0 0 20px #00d4ff, 0 0 30px #9c27b0;
+        }
+        /* Features */
+        #features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+        }
+        #features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            border: 1px solid #9c27b0;
+            box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
+            transition: box-shadow 0.3s;
+        }
+        .feature:hover {
+            box-shadow: 0 0 40px rgba(156, 39, 176, 0.6);
+        }
+        .feature h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #9c27b0;
+        }
+        .feature p {
+            color: #ccc;
+        }
+        /* About */
+        #about {
+            padding: 100px 0;
+            background: #000;
+            text-align: center;
+        }
+        #about h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+        #about p {
+            font-size: 18px;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 50px 0;
+            border-top: 1px solid #00d4ff;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+        }
+        .footer-links ul li {
+            margin-right: 30px;
+        }
+        .footer-links ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links ul li a:hover {
+            color: #00d4ff;
+        }
+        .social-icons {
+            display: flex;
+        }
+        .social-icons a {
+            margin-left: 20px;
+            color: #fff;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #00d4ff;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Simple hide for mobile; could add hamburger */
+            }
+            #hero h1 {
+                font-size: 32px;
+            }
+            .plans-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-links ul {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">BlazeNode</div>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#plans">Plans</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1>⚡ BlazeNode – Power Your Game Servers with Lightning Speed</h1>
+        </div>
+    </section>
+
+    <section id="plans">
+        <div class="container">
+            <h2>Hosting Plans</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <h3>Starter Node</h3>
+                    <ul>
+                        <li>2GB RAM</li>
+                        <li>40% CPU</li>
+                        <li>6GB SSD</li>
+                        <li>DDoS Protection</li>
+                        <li>Instant Setup</li>
+                        <li>Free Subdomain</li>
+                    </ul>
+                    <a href="https://discord.gg/Hd8eedhS" class="btn">Buy Now</a>
+                </div>
+                <div class="plan-card">
+                    <h3>Pro Node</h3>
+                    <ul>
+                        <li>4GB RAM</li>
+                        <li>60% CPU</li>
+                        <li>12GB SSD</li>
+                        <li>DDoS Protection</li>
+                        <li>Instant Setup</li>
+                        <li>Free Subdomain</li>
+                    </ul>
+                    <a href="https://discord.gg/Hd8eedhS" class="btn">Buy Now</a>
+                </div>
+                <div class="plan-card">
+                    <h3>Elite Node</h3>
+                    <ul>
+                        <li>8GB RAM</li>
+                        <li>80% CPU</li>
+                        <li>24GB SSD</li>
+                        <li>DDoS Protection</li>
+                        <li>Instant Setup</li>
+                        <li>Free Subdomain</li>
+                    </ul>
+                    <a href="https://discord.gg/Hd8eedhS" class="btn">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h3>Lightning Speed</h3>
+                    <p>Experience unparalleled performance with our high-speed servers optimized for gaming.</p>
+                </div>
+                <div class="feature">
+                    <h3>99.9% Uptime</h3>
+                    <p>Reliable hosting ensures your servers are always online, minimizing downtime.</p>
+                </div>
+                <div class="feature">
+                    <h3>Global Performance</h3>
+                    <p>Distributed data centers worldwide for low-latency connections anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About BlazeNode</h2>
+            <p>BlazeNode is a next-gen gaming host designed to deliver lightning-fast, reliable server hosting for gamers worldwide. With cutting-edge technology and a focus on performance, we power your game servers with unmatched speed and security.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#plans">Plans</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="https://discord.gg/Hd8eedhS">Discord</a></li>
+                    </ul>
+                </div>
+                <div class="social-icons">
+                    <a href="https://discord.gg/Hd8eedhS" title="Discord">🔗</a>
+                    <!-- Add more social icons if needed -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
